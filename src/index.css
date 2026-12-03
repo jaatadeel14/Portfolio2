@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#eef3ef] font-sans text-[#14211b] antialiased;
+    background-image:
+      radial-gradient(900px 420px at 15% -10%, rgba(16, 185, 129, 0.16), transparent 55%),
+      radial-gradient(700px 380px at 100% 0%, rgba(20, 184, 166, 0.1), transparent 50%);
+  }
+
+  .dark body {
+    @apply bg-[#050f0a] text-[#f3f3f8];
+    background-image:
+      radial-gradient(1000px 480px at 12% -8%, rgba(124, 255, 196, 0.08), transparent 55%),
+      radial-gradient(800px 420px at 100% 0%, rgba(16, 90, 60, 0.35), transparent 50%);
+  }
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+  border: 1px solid rgba(16, 40, 28, 0.08);
+  box-shadow:
+    0 20px 50px -28px rgba(8, 30, 18, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dark .glass {
+  background: linear-gradient(180deg, rgba(16, 42, 30, 0.92), rgba(7, 22, 16, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 24px 60px -36px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(16, 40, 28, 0.08);
+}
+
+.dark .glass-soft {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.text-accent {
+  color: #0c8f62;
+}
+
+.dark .text-accent {
+  color: #7cffc4;
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+.marquee-track.slow {
+  animation-duration: 55s;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.active {
+  color: #0c8f62;
+}
+
+.dark .active {
+  color: #7cffc4;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 40, 30, 0.25);
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(243, 243, 248, 0.18);
+}
